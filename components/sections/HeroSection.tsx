@@ -37,7 +37,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0 }}
               className="space-y-2"
             >
-              <h2 className="text-lg font-semibold text-gray-400">Hi, I'm</h2>
+              <h2 className="text-lg font-semibold text-gray-400">{"Hi, I'm"}</h2>
               <h1 className="text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
                 Suraj Silwal
               </h1>

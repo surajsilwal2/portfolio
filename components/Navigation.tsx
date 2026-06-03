@@ -11,8 +11,7 @@ interface NavigationProps {
 const Navigation = ({ activeSection }: NavigationProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollYRef = useRef(0);
 
   const navItems = [
     { id: "hero", label: "Home" },
@@ -33,32 +32,28 @@ const Navigation = ({ activeSection }: NavigationProps) => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      // Clear any existing timeout
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
-      }
-      
       // Show navbar when near the top
       if (currentScrollY < 50) {
         setIsHidden(false);
+        lastScrollYRef.current = currentScrollY;
         return;
       }
 
       // Determine scroll direction
-      if (currentScrollY > lastScrollY + 10) {
+      if (currentScrollY > lastScrollYRef.current + 10) {
         // Scrolling down
         setIsHidden(true);
-      } else if (currentScrollY < lastScrollY - 10) {
+      } else if (currentScrollY < lastScrollYRef.current - 10) {
         // Scrolling up
         setIsHidden(false);
       }
 
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <nav
@@ -75,7 +70,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
       >
         <div className="flex items-center justify-between">
           <a
-            href="mailto:surajsilwal3210@gmail.com"
+            href="mailto:suraj.silwal.dev@gmail.com"
             className="flex min-w-0 items-center gap-3 text-gray-200 transition-all duration-300 hover:text-blue-300"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-blue-500/40">
