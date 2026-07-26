@@ -99,9 +99,9 @@ const HeroSection = () => {
                 className="h-12 rounded-lg border-gray-600 bg-gray-900/50 px-8 font-semibold text-white hover:bg-gray-800 hover:border-gray-500 transition-all duration-300"
                 asChild
               >
-                <a href="/resume.pdf" download>
+                <a href="/resume">
                   <Download className="mr-2 h-5 w-5" />
-                  Download Resume
+                  View Resume
                 </a>
               </Button>
             </motion.div>
