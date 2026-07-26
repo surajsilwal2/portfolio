@@ -51,9 +51,9 @@ const ResumeSection = () => {
                 className="h-12 rounded-md bg-white px-6 font-semibold text-gray-950 hover:bg-blue-50"
                 asChild
               >
-                <a href="/resume">
+                <a href="/resume.pdf" download>
                   <Download className="mr-2 h-5 w-5" />
-                  View Resume
+                  Download Resume
                 </a>
               </Button>
             </div>
